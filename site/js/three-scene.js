@@ -1,20 +1,21 @@
 /**
- * CONVÉRTICA — 3D CRYSTAL SCENE (Three.js r128)
- * Reprodução fiel da ambientação 3D da Noomo Agency (storytelling.noomoagency.com)
+ * CONVÉRTICA — 3D SCENE (Three.js r128 + GLTFLoader)
+ * Carrega e renderiza o modelo 3D real da Noomo Agency (models/v20.glb)
+ * Referência: Captura de tela 2026-10-11 154315.png
  */
 
 (function () {
   'use strict';
 
   if (typeof THREE === 'undefined') {
-    console.warn('[CONVÉRTICA 3D] Three.js não encontrado.');
+    console.warn('[CONVÉRTICA 3D] Three.js não disponível.');
     return;
   }
 
   const canvas = document.getElementById('webgl-canvas');
   if (!canvas) return;
 
-  // 1. CONFIGURAÇÃO DO RENDERER
+  // 1. RENDERER LUMINOSO
   const renderer = new THREE.WebGLRenderer({
     canvas: canvas,
     antialias: true,
@@ -26,130 +27,142 @@
 
   // 2. CENA & CÂMERA
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x040814, 0.018);
+  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.set(0, 0.8, 14);
 
-  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.set(0, 0, 16);
-
-  // 3. ILUMINAÇÃO DE ELITE (CYAN, COBALT & VIOLET GLOW)
-  const ambientLight = new THREE.AmbientLight(0x0b1736, 1.2);
+  // 3. ILUMINAÇÃO PASTEL IRIDESCENTE (LILÁS, ROSA E AZUL CELESTE)
+  const ambientLight = new THREE.AmbientLight(0xffffff, 1.3);
   scene.add(ambientLight);
 
-  const lightCyan = new THREE.PointLight(0x00f2fe, 3.5, 45);
-  lightCyan.position.set(-8, 5, 10);
+  const mainLight = new THREE.DirectionalLight(0xfff5ea, 1.8);
+  mainLight.position.set(0, 15, 12);
+  scene.add(mainLight);
+
+  const lightCyan = new THREE.PointLight(0x7dd3fc, 3.0, 40);
+  lightCyan.position.set(-10, 4, 10);
   scene.add(lightCyan);
 
-  const lightViolet = new THREE.PointLight(0x8b5cf6, 3.0, 45);
-  lightViolet.position.set(8, -5, 5);
+  const lightRose = new THREE.PointLight(0xf472b6, 2.8, 40);
+  lightRose.position.set(10, 6, 8);
+  scene.add(lightRose);
+
+  const lightViolet = new THREE.PointLight(0xc084fc, 2.5, 35);
+  lightViolet.position.set(0, -6, 6);
   scene.add(lightViolet);
 
-  const lightBlue = new THREE.PointLight(0x4facfe, 2.5, 60);
-  lightBlue.position.set(0, 10, -15);
-  scene.add(lightBlue);
+  // 4. CARREGAMENTO DO MODELO 3D REAL (v20.glb)
+  const birdGroup = new THREE.Group();
+  scene.add(birdGroup);
 
-  // 4. CRISTAIS FACETADOS FLUTUANTES (IGUAIS AOS CRISTAIS DO NOOMO)
-  const crystals = [];
-  const crystalGroup = new THREE.Group();
-  scene.add(crystalGroup);
+  let birdModel = null;
+  let mixer = null;
 
-  const crystalConfigs = [
-    { x: -5.5, y: -2.0, z: 6, size: 2.2, rotSpeed: 0.006, type: 'ico' },
-    { x: 5.8, y: 3.2, z: 2, size: 2.8, rotSpeed: -0.005, type: 'octa' },
-    { x: -4.0, y: 4.5, z: -12, size: 3.2, rotSpeed: 0.004, type: 'ico' },
-    { x: 6.2, y: -3.8, z: -20, size: 3.5, rotSpeed: -0.007, type: 'octa' },
-    { x: -3.0, y: -1.5, z: -35, size: 4.0, rotSpeed: 0.005, type: 'ico' },
-    { x: 4.5, y: 2.0, z: -50, size: 4.8, rotSpeed: -0.004, type: 'octa' },
-    { x: 0.0, y: -2.0, z: -68, size: 5.5, rotSpeed: 0.006, type: 'ico' },
-    { x: -5.0, y: 3.5, z: -85, size: 6.0, rotSpeed: -0.005, type: 'octa' }
-  ];
+  // Material iridescente opalescente para o pássaro/penas
+  const iridescentMaterial = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.22,
+    metalness: 0.55,
+    transparent: true,
+    opacity: 0.92,
+    flatShading: true
+  });
 
-  crystalConfigs.forEach((cfg) => {
-    let geom;
-    if (cfg.type === 'octa') {
-      geom = new THREE.OctahedronGeometry(cfg.size, 0);
-    } else {
-      geom = new THREE.IcosahedronGeometry(cfg.size, 0);
+  if (typeof THREE.GLTFLoader !== 'undefined') {
+    const loader = new THREE.GLTFLoader();
+
+    if (typeof THREE.DRACOLoader !== 'undefined') {
+      const dracoLoader = new THREE.DRACOLoader();
+      dracoLoader.setDecoderPath('libs/draco/');
+      loader.setDRACOLoader(dracoLoader);
     }
 
-    // Material de vidro/cristal lapidado com reflexão
-    const mat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      roughness: 0.15,
-      metalness: 0.9,
-      flatShading: true,
-      wireframe: false,
-      transparent: true,
-      opacity: 0.88
-    });
+    loader.load(
+      'models/v20.glb',
+      function (gltf) {
+        birdModel = gltf.scene;
 
-    const mesh = new THREE.Mesh(geom, mat);
-    mesh.position.set(cfg.x, cfg.y, cfg.z);
-    mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+        // Atribuir cores pastel iridescentes aos nós das asas
+        birdModel.traverse(function (child) {
+          if (child.isMesh) {
+            // Variação de tons pastel iridescentes fiéis à referência Noomo
+            let meshColor = 0xffffff;
+            const name = child.name.toLowerCase();
+            if (name.includes('top') || name.includes('pole')) {
+              meshColor = 0xfbcfe8; // Rosa pálido / pêssego iridescente
+            } else if (name.includes('center')) {
+              meshColor = 0xd8b4fe; // Lilás / ametista suave
+            } else if (name.includes('bottom')) {
+              meshColor = 0x93c5fd; // Azul celeste cristalino
+            } else {
+              meshColor = 0xc4b5fd; // Lavanda translúcido
+            }
 
-    // Borda wireframe sutil brilhante em volta do cristal
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: 0x00f2fe,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.25
-    });
-    const wireMesh = new THREE.Mesh(geom, wireMat);
-    wireMesh.scale.set(1.002, 1.002, 1.002);
-    mesh.add(wireMesh);
+            child.material = new THREE.MeshPhysicalMaterial({
+              color: meshColor,
+              roughness: 0.25,
+              metalness: 0.15,
+              transmission: 0.45,
+              thickness: 1.2,
+              transparent: true,
+              opacity: 0.90,
+              flatShading: true
+            });
+          }
+        });
 
-    crystalGroup.add(mesh);
-    crystals.push({
-      mesh: mesh,
-      baseX: cfg.x,
-      baseY: cfg.y,
-      baseZ: cfg.z,
-      rotSpeed: cfg.rotSpeed
-    });
-  });
+        // Enquadramento perfeito idêntico à Captura de tela Noomo (topo e centro arejado)
+        birdModel.position.set(0.6, 2.7, -3.2);
+        birdModel.rotation.set(0.55, -0.05, -0.02);
+        birdModel.scale.set(42, 42, 42);
 
-  // 5. CAMPO DE POEIRA CÓSMICA / ESTRELAS DE PROFUNDIDADE
-  const particleCount = 1800;
-  const particleGeom = new THREE.BufferGeometry();
-  const positions = new Float32Array(particleCount * 3);
-  const colors = new Float32Array(particleCount * 3);
-
-  const colCyan = new THREE.Color(0x00f2fe);
-  const colViolet = new THREE.Color(0x8b5cf6);
-  const colWhite = new THREE.Color(0xffffff);
-
-  for (let i = 0; i < particleCount; i++) {
-    const idx = i * 3;
-    positions[idx] = (Math.random() - 0.5) * 60;
-    positions[idx + 1] = (Math.random() - 0.5) * 60;
-    positions[idx + 2] = Math.random() * -120 + 20;
-
-    let c = colWhite;
-    const r = Math.random();
-    if (r < 0.45) c = colCyan;
-    else if (r < 0.85) c = colViolet;
-
-    colors[idx] = c.r;
-    colors[idx + 1] = c.g;
-    colors[idx + 2] = c.b;
+        birdGroup.add(birdModel);
+        window.birdModel = birdModel;
+        console.log('[CONVÉRTICA 3D] Modelo real v20.glb calibrado com perfeição!');
+      },
+      undefined,
+      function (error) {
+        console.warn('[CONVÉRTICA 3D] Falha ao carregar v20.glb, usando escultura alternativa:', error);
+        createFallbackSculpture();
+      }
+    );
+  } else {
+    createFallbackSculpture();
   }
 
-  particleGeom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  particleGeom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  // Escultura alternativa (fallback caso o loader não seja chamado)
+  function createFallbackSculpture() {
+    const plumeCount = 36;
+    for (let i = 0; i < plumeCount; i++) {
+      const t = i / plumeCount;
+      const angle = (t - 0.5) * Math.PI * 0.9;
+      const radius = 6.0 - Math.abs(t - 0.5) * 2.5;
 
-  const particleMat = new THREE.PointsMaterial({
-    size: 0.18,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.75
-  });
+      const x = Math.sin(angle) * radius * 1.5;
+      const y = Math.cos(angle) * 1.8 + (1 - t) * 1.4 + Math.sin(t * Math.PI) * 2.0;
+      const z = -Math.abs(t - 0.5) * 4.0;
 
-  const particleSystem = new THREE.Points(particleGeom, particleMat);
-  scene.add(particleSystem);
+      const geom = new THREE.CylinderGeometry(0.1, 0.85, 5.0, 6);
+      const col = t < 0.4 ? 0x93c5fd : (t < 0.7 ? 0xd8b4fe : 0xfbcfe8);
+      const mat = new THREE.MeshStandardMaterial({
+        color: col,
+        roughness: 0.2,
+        metalness: 0.6,
+        flatShading: true,
+        transparent: true,
+        opacity: 0.88
+      });
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.position.set(x, y, z);
+      mesh.rotation.z = angle - Math.PI / 2;
+      mesh.rotation.x = 0.35;
+      birdGroup.add(mesh);
+    }
+    birdGroup.position.set(0, 2.0, 0);
+  }
 
-  // 6. INTEGRAÇÃO COM SCROLL & PARALLAX DO MOUSE
+  // 5. INTERAÇÃO DE SCROLL E PARALLAX DO MOUSE
   let scrollProgress = 0;
-  let targetCameraZ = 16;
-  let currentCameraZ = 16;
+  let targetProgress = 0;
   let mouseX = 0;
   let mouseY = 0;
   let targetMouseX = 0;
@@ -160,48 +173,40 @@
     targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
   });
 
-  // Função exportada para ser chamada pelo motion.js conforme o scroll ocorre
   window.update3DCameraScroll = function (progress) {
-    scrollProgress = Math.max(0, Math.min(1, progress));
-    // A câmera viaja de Z = 16 até Z = -85
-    targetCameraZ = 16 - scrollProgress * 105;
+    targetProgress = Math.max(0, Math.min(1, progress));
   };
 
-  // 7. LOOP DE RENDERIZAÇÃO A 60–120 FPS
+  // 6. LOOP DE ANIMAÇÃO A 60–120 FPS
+  let clock = new THREE.Clock();
+
   function animate() {
     requestAnimationFrame(animate);
+    const delta = clock.getDelta();
+    const elapsedTime = clock.getElapsedTime();
 
-    // Interpolação suave de câmera (LERP)
-    currentCameraZ += (targetCameraZ - currentCameraZ) * 0.08;
-    camera.position.z = currentCameraZ;
+    if (mixer) mixer.update(delta);
 
-    // Parallax do mouse
+    scrollProgress += (targetProgress - scrollProgress) * 0.08;
     mouseX += (targetMouseX - mouseX) * 0.05;
     mouseY += (targetMouseY - mouseY) * 0.05;
-    camera.position.x = mouseX * 1.5;
-    camera.position.y = -mouseY * 1.2;
-    camera.lookAt(mouseX * 0.5, -mouseY * 0.5, currentCameraZ - 20);
 
-    // Rotação contínua dos cristais
-    crystals.forEach((c) => {
-      c.mesh.rotation.x += c.rotSpeed;
-      c.mesh.rotation.y += c.rotSpeed * 1.3;
-      c.mesh.rotation.z += c.rotSpeed * 0.5;
-    });
-
-    // Rotação suave da poeira cósmica
-    particleSystem.rotation.z += 0.0003;
+    // Movimento suave de flutuação e rotação
+    const idleY = Math.sin(elapsedTime * 0.7) * 0.12;
+    birdGroup.position.y = 1.8 + idleY - scrollProgress * 12;
+    birdGroup.position.z = -scrollProgress * 20;
+    birdGroup.rotation.y = -0.15 + mouseX * 0.15 + scrollProgress * 0.4;
+    birdGroup.rotation.x = 0.25 - mouseY * 0.1 - scrollProgress * 0.2;
 
     renderer.render(scene, camera);
   }
   animate();
 
-  // 8. RESIZE RESPONSIVO
+  // 7. REDIMENSIONAMENTO
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  console.log('[CONVÉRTICA 3D] Cena Three.js (Cristais e Profundidade) ativa.');
 })();

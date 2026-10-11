@@ -3,387 +3,312 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
-  <title>CONVÉRTICA | O poder da alta conversão</title>
-  <meta name="description" content="Uma experiência digital cinematográfica em 3D explorando os princípios de engenharia web de alta conversão e demanda para empresas.">
-  <meta name="theme-color" content="#040814">
+  <title>CONVÉRTICA | The power of digital storytelling</title>
+  <meta name="description" content="An immersive digital experience exploring the power of digital storytelling and high-conversion web engineering.">
+  <meta name="theme-color" content="#fbf5f0">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="CONVÉRTICA | O poder da alta conversão">
-  <meta property="og:description" content="Engenharia web de alta performance. Descubra os princípios da conversão digital para sua empresa.">
-  <meta property="og:type" content="website">
-
-  <!-- Estilos Oficiais Reversos da Noomo Agency -->
+  <!-- Estilos Oficiais Reversos da Noomo Agency (Fiel a Captura de tela 2026-10-11 154315.png) -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- ========================================================================
-       1. CENÁRIO THREE.JS (CANVAS 3D EM FULLSCREEN FIXADO)
+       1. CENÁRIO THREE.JS (ESCULTURA CRISTALINA OPALESCENTE NO FUNDO)
        ======================================================================== -->
-  <div class="fixed inset-0 pointer-events-none" style="z-index: 1;">
+  <div class="canvas-wrapper">
     <canvas id="webgl-canvas"></canvas>
   </div>
 
   <!-- ========================================================================
-       2. CURSOR LIQUID GLASS INTERATIVO (NOOMO REVERSE DESIGN)
-       ======================================================================== -->
-  <div class="liquid-glass-root" id="liquidGlassCursor">
-    <div class="wrapper">
-      <div class="inner-border"></div>
-      <div class="star">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10.0625 17.6094H7.54688V12.5781H10.0625V17.6094ZM7.54688 10.0625V12.5781H5.03125V10.0625H7.54688ZM12.5781 12.5781H10.0625V10.0625H12.5781V12.5781ZM5.03125 10.0625H0V7.54688H5.03125V10.0625ZM17.6094 10.0625H12.5781V7.54688H17.6094V10.0625ZM7.54688 7.54688H5.03125V5.03125H7.54688V7.54688ZM12.5781 7.54688H10.0625V5.03125H12.5781V7.54688ZM10.0625 5.03125H7.54688V0H10.0625V5.03125Z" fill="white"></path>
-        </svg>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       3. HEADER FIXO MINIMALISTA COM LOGOTIPO NATIVO
+       2. HEADER MINIMALISTA E CLEAN (FIEL À IMAGEM DE REFERÊNCIA)
        ======================================================================== -->
   <header>
-    <div class="header-container">
+    <div class="header-inner">
       
-      <!-- Logotipo Vetorial Nativo CONVÉRTICA -->
-      <a href="#" class="logo-link" aria-label="CONVÉRTICA — Ir para o topo">
-        <div class="logo-icon">
-          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="header_c_grad" x1="14" y1="58" x2="52" y2="6" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#00F2FE"/>
-                <stop offset="50%" stop-color="#4FACFE"/>
-                <stop offset="100%" stop-color="#8B5CF6"/>
-              </linearGradient>
-            </defs>
-            <path d="M50 18L32 6L14 17V47L32 58L50 47L42 42L32 48L22 42V22L32 16L42 22L50 18Z" 
-                  fill="url(#header_c_grad)"/>
-            <circle cx="32" cy="32" r="4.5" fill="#FFFFFF" opacity="0.95"/>
-            <circle cx="32" cy="32" r="2" fill="#00F2FE"/>
-          </svg>
-        </div>
-        <div class="logo-text">
-          <div class="logo-title">CONV<span>É</span>RTICA</div>
-          <div class="logo-subtitle">DEMAND &amp; WEB ENGINE</div>
-        </div>
+      <!-- Logotipo Estilo Editorial Limpo -->
+      <a href="#" class="logo-container" aria-label="CONVÉRTICA">
+        <svg class="mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M48 18L32 8L16 18V46L32 56L48 46L40 41L32 46L24 41V23L32 18L40 23L48 18Z" fill="#181522"/>
+          <circle cx="32" cy="32" r="3.5" fill="#181522"/>
+        </svg>
+        <span class="brand-title">convertica</span>
+        <span class="brand-script">Demandas</span>
       </a>
 
-      <!-- Menu de Ações Minimalista -->
-      <nav class="nav-menu" aria-label="Navegação">
-        <a href="#metodo" class="simple-button" id="btnNavMetodo">
-          Método <span></span>
-        </a>
-        <a href="#pilares" class="simple-button" id="btnNavPilares">
-          Pilares <span></span>
-        </a>
-        <button type="button" class="simple-button cta-highlight" id="btnOpenModalHeader">
-          Diagnóstico ➔ <span></span>
-        </button>
+      <!-- Links Limpos Sem Bordas Pesadas ("Agência", "Soluções", "Contato") -->
+      <nav class="nav-links" aria-label="Navegação Principal">
+        <a href="#metodo" class="nav-link" id="navLinkAgency">Agência</a>
+        <a href="#solucoes" class="nav-link" id="navLinkLabs">Soluções</a>
+        <a href="#contato" class="nav-link" id="navLinkContact">Contato</a>
       </nav>
 
     </div>
   </header>
 
   <!-- ========================================================================
-       4. BOTÕES E CONTROLES DE AMBIÊNCIA (EQUALIZADOR & EXPLORE PILL)
+       3. HERO SECTION ULTRA-CLEAN (O PODER DA ALTA CONVERSÃO)
        ======================================================================== -->
-  <!-- Botão de Áudio Equalizador -->
-  <div class="sound-button-root">
-    <div class="sound-button" id="soundBtn" title="Ativar Áudio Imersivo" aria-label="Alternar Som">
-      <div class="sound-lines">
-        <div class="line line-1"></div>
-        <div class="line line-2"></div>
-        <div class="line line-3"></div>
-        <div class="line line-4"></div>
-        <div class="line line-5"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Indicador Central Scroll to explore -->
-  <div class="scroll-explore" id="scrollExplore">
-    <span>Scroll to explore</span>
-    <div class="scroll-explore-line"></div>
-  </div>
-
-  <!-- Botão Explore Pill (Inferior Direito Noomo) -->
-  <div class="release-spirit-root">
-    <button type="button" class="release-spirit" id="btnOpenModalBottom" aria-label="Solicitar Diagnóstico">
-      <div class="icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-        </svg>
-      </div>
-      <div class="label">Explorar Demanda</div>
-    </button>
-  </div>
-
-  <!-- ========================================================================
-       5. HERO SECTION IDENTICA AO NOOMO (O PODER DA ALTA CONVERSÃO)
-       ======================================================================== -->
-  <div class="parent home-hero" id="heroStage">
-    <div class="hero-container">
+  <div class="hero-stage" id="heroStage">
+    <div class="hero-content-wrapper">
       
-      <!-- H2 estilo Noomo: "The power of digital" -->
-      <h2 aria-label="O poder da alta conversão">
-        O poder <br>
-        <span>da alta</span> conversão
+      <!-- "O poder da alta conversão" -->
+      <h2 class="hero-subtitle" aria-label="O poder da alta conversão">
+        O poder<br>
+        <span class="editorial-italic">da alta</span> conversão
       </h2>
 
-      <!-- H1 gigante de 19.5vw estilo Noomo: "storytelling" -> "convértica" -->
-      <h1 class="pointer-events-none" aria-label="convertica">
-        <span class="char char1">c</span><span class="char char2">o</span><span class="char char3">n</span><span class="char char4">v</span><span class="char char5">é</span><span class="char char6">r</span><span class="char char7">t</span><span class="char char8">i</span><span class="char char9">c</span><span class="char char10">a</span>
+      <!-- Gigantesco "convértica" em itálico fluido branco com sombra suave -->
+      <h1 class="hero-giant-title" aria-label="convértica">
+        convértica
       </h1>
 
     </div>
   </div>
 
   <!-- ========================================================================
-       6. ESTÁGIOS DE STORYTELLING GUIADOS POR SCROLL (.animated-text)
+       4. CONTROLES INFERIORES SUTIS (SOM, SCROLL E AÇÃO)
        ======================================================================== -->
-  <div class="story-stage" id="storyStage">
-
-    <!-- Capítulo 1 (Centro) -->
-    <div class="animated-text pos-center text-center" id="ch1">
-      <p class="text-sans-50">
-        Em um mercado onde a atenção<br>
-        é disputada a cada segundo,
-      </p>
-      <span class="text-line half" style="max-width: 320px;"></span>
+  <div class="bottom-controls">
+    
+    <!-- Botão de Som Estilo Noomo (".....") -->
+    <div class="sound-toggle" id="soundToggleBtn" title="Som Ambiente" aria-label="Alternar som">
+      <div class="sound-bars">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
     </div>
 
-    <!-- Capítulo 2 (Direita) -->
-    <div class="animated-text pos-right text-right" id="ch2">
-      <p class="text-sans-50">
-        o que realmente guia sua empresa<br>
-        através da incerteza, da reinvenção<br>
-        e da <span class="text-serif-50">escala previsível?</span>
-      </p>
-      <span class="text-line dark" style="max-width: 400px; margin-right: 0;"></span>
+    <!-- Indicador de Scroll Central em Português -->
+    <div class="scroll-indicator" id="scrollIndicator">
+      Role para explorar
     </div>
 
-    <!-- Capítulo 3 (Centro) -->
-    <div class="animated-text pos-center text-center" id="ch3">
-      <p class="text-sans-50">
-        A demanda consistente<br>
-        <span class="text-serif-50">nasce da clareza.</span>
+    <!-- Pill Button "Explorar Demanda" -->
+    <button type="button" class="reimagine-pill" id="reimagineBtn" aria-label="Explorar Demanda">
+      <span class="pill-icon">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M12 2L14.5 9L22 9.5L16.5 14.5L18.5 22L12 17.5L5.5 22L7.5 14.5L2 9.5L9.5 9L12 2Z"/>
+        </svg>
+      </span>
+      <span>Explorar Demanda</span>
+    </button>
+
+  </div>
+
+  <!-- ========================================================================
+       5. ESTÁGIOS DE STORYTELLING EM SCROLL (TRANSIÇÃO FLUIDA E ELEGANTE)
+       ======================================================================== -->
+  <div class="story-container" id="storyContainer">
+
+    <!-- Capítulo 1: Central -->
+    <div class="story-chapter chapter-center" id="storyCh1">
+      <p class="headline-large">
+        Em um mercado que<br>
+        muda a cada segundo,
       </p>
-      <span class="text-line half" style="max-width: 280px;"></span>
+      <div class="story-line"></div>
     </div>
 
-    <!-- Capítulo 4 (Centro Dark / Fundo Escuro) -->
-    <div class="animated-text pos-center text-center" id="ch4">
-      <p class="text-sans-50" style="color: #ffffff;">
-        Os melhores sites<br>
-        não apenas informam.<br>
-        <span class="text-serif-66">Eles convidam a entrar.</span>
+    <!-- Capítulo 2: Direita -->
+    <div class="story-chapter chapter-right" id="storyCh2">
+      <p class="headline-large">
+        o que guia uma marca pelo ruído,<br>
+        pela reinvenção e pela <span class="script-accent">escala contínua?</span>
       </p>
-      <span class="text-line half" style="max-width: 420px;"></span>
+      <div class="story-line" style="margin-right: 0;"></div>
     </div>
 
-    <!-- Capítulo 5 (Topo) -->
-    <div class="animated-text pos-top-center text-center" id="ch5">
-      <p class="text-sans-30">
+    <!-- Capítulo 3: Central -->
+    <div class="story-chapter chapter-center" id="storyCh3">
+      <p class="headline-large">
+        Resultados reais nascem de
+      </p>
+      <div class="story-line"></div>
+    </div>
+
+    <!-- Capítulo 4: Central -->
+    <div class="story-chapter chapter-center" id="storyCh4">
+      <p class="headline-large">
+        Os melhores sites não apenas informam.<br>
+        <span class="script-accent" style="font-size: 1.15em;">Eles geram demanda irresistível.</span>
+      </p>
+      <div class="story-line"></div>
+    </div>
+
+    <!-- Capítulo 5: Topo -->
+    <div class="story-chapter chapter-top" id="storyCh5">
+      <p style="font-size: 2.4rem; color: var(--color-charcoal-light); font-weight: 500;">
         Engenharia web é muito mais do que código ou design visual.
       </p>
     </div>
 
-    <!-- Capítulo 6 (Inferior) -->
-    <div class="animated-text pos-bottom-center text-center" id="ch6">
-      <p class="text-sans-50">
-        É como uma centelha<br>
-        <span class="text-serif-66">se torna um motor de vendas.</span>
+    <!-- Capítulo 6: Fundo -->
+    <div class="story-chapter chapter-bottom" id="storyCh6">
+      <p class="headline-large">
+        É a faísca que transforma um clique<br>
+        <span class="script-accent" style="font-size: 1.15em;">em faturamento previsível.</span>
       </p>
-      <span class="text-line half" style="max-width: 480px;"></span>
+      <div class="story-line"></div>
     </div>
 
-    <!-- Capítulo 7 (Inferior Centro) -->
-    <div class="animated-text pos-bottom-center text-center" id="ch7">
-      <p class="text-sans-50">
-        Conversão é o que você<br>
-        vê, sente, mede e <span class="text-serif-66">escala.</span>
+    <!-- Capítulo 7: Fundo -->
+    <div class="story-chapter chapter-bottom" id="storyCh7">
+      <p class="headline-large">
+        Alta conversão é o que você vê,<br>
+        sente, vivencia e <span class="script-accent">decide agir.</span>
       </p>
-      <span class="text-line dark" style="max-width: 500px;"></span>
+      <div class="story-line"></div>
     </div>
 
-    <!-- Capítulos 8 a 11 (Palavras Gigantes em Background estilo Noomo) -->
-    <div class="animated-text-big pos-center text-center" id="chBig1">
-      <p class="text-serif-200">
-        <i class="text-sans-30" style="font-style: normal; display: block; margin-bottom: -2rem; color: var(--color-brand-cyan);">é</i>
-        <span class="gradient-text">estratégia.</span>
-      </p>
+    <!-- Capítulos 8 a 11: Palavras Gigantes de Fundo -->
+    <div class="story-chapter chapter-big-word" id="storyBig1">
+      <p class="giant-word">é estratégia.</p>
     </div>
 
-    <div class="animated-text-big pos-center text-center" id="chBig2">
-      <p class="text-serif-200 gradient-text">Velocidade.</p>
+    <div class="story-chapter chapter-big-word" id="storyBig2">
+      <p class="giant-word">Clareza</p>
     </div>
 
-    <div class="animated-text-big pos-center text-center" id="chBig3">
-      <p class="text-serif-200 gradient-text">Retenção.</p>
+    <div class="story-chapter chapter-big-word" id="storyBig3">
+      <p class="giant-word">Velocidade</p>
     </div>
 
-    <div class="animated-text-big pos-center text-center" id="chBig4">
-      <p class="text-serif-200 gradient-text">Demanda.</p>
+    <div class="story-chapter chapter-big-word" id="storyBig4">
+      <p class="giant-word">Receita</p>
     </div>
 
-    <!-- Capítulo 12 (Pergunta Central Superior) -->
-    <div class="animated-text pos-top-center text-center" id="ch12">
-      <p class="text-sans-26">
-        Como a conversão pode viver<br>
-        <span class="text-serif-66">no coração</span> da experiência?
+    <!-- Capítulo 12: Pergunta Superior -->
+    <div class="story-chapter chapter-top" id="storyCh12">
+      <p style="font-size: 2.6rem; color: var(--color-charcoal); font-weight: 400;">
+        Como colocar a conversão no<br>
+        <span class="script-accent" style="font-size: 1.3em;">coração da sua experiência digital?</span>
       </p>
     </div>
 
-    <!-- Capítulos 13 a 16 (Os 4 Pilares Estratégicos nos Cantos Inferiores) -->
-    <!-- Pilar 1 (Direita) -->
-    <div class="animated-text pos-bottom-right" id="ch13">
-      <div class="pillar-box text-left">
-        <h3 class="text-sans-30">Comece com <span class="text-serif-50">clareza</span></h3>
-        <span class="text-line dark"></span>
-        <p class="text-sans-18 lines-text-gradient">
-          Saiba exatamente o que sua empresa quer comunicar.
-          Seja para lançar um produto ou gerar novas vendas,
-          a proposta de valor precisa ser cristalina.
+    <!-- Capítulos 13 a 16: Pilares de Engenharia e Clareza nos Cantos -->
+    <div class="story-chapter pillar-pos-right" id="storyPillar1">
+      <div class="pillar-card">
+        <h3 class="pillar-title">Comece com <span>clareza</span></h3>
+        <p class="pillar-text">
+          Compreenda a fundo sua proposta única de valor. Seja no lançamento de uma solução ou na consolidação de mercado, o propósito precisa ser transparente.
         </p>
       </div>
     </div>
 
-    <!-- Pilar 2 (Esquerda) -->
-    <div class="animated-text pos-bottom-left" id="ch14">
-      <div class="pillar-box text-right">
-        <h3 class="text-sans-30">Deixe a conversão <span class="text-serif-50">guiar o design</span></h3>
-        <span class="text-line dark"></span>
-        <p class="text-sans-18 lines-text-gradient-left">
-          Cada animação, interação e visual deve servir à tomada de decisão.
-          Se não ajuda a fechar negócios, não é necessário.
+    <div class="story-chapter pillar-pos-left" id="storyPillar2">
+      <div class="pillar-card">
+        <h3 class="pillar-title">A narrativa <span>guia o design</span></h3>
+        <p class="pillar-text">
+          Cada micro-interação, tipografia e elemento visual serve à conversão. Se não conduz o visitante à ação, é ruído descartável.
         </p>
       </div>
     </div>
 
-    <!-- Pilar 3 (Direita) -->
-    <div class="animated-text pos-bottom-right" id="ch15">
-      <div class="pillar-box text-left">
-        <h3 class="text-sans-30">Performance <span class="text-serif-50">sub-segundo</span></h3>
-        <span class="text-line dark"></span>
-        <p class="text-sans-18 lines-text-gradient">
-          Carregamento em 0.4s. Anúncios mais baratos,
-          máxima nota no Google PageSpeed e taxa de retenção
-          de 98% nos primeiros segundos.
+    <div class="story-chapter pillar-pos-right" id="storyPillar3">
+      <div class="pillar-card">
+        <h3 class="pillar-title">Velocidade e <span>engenharia limpa</span></h3>
+        <p class="pillar-text">
+          Interfaces que carregam instantaneamente e respeitam a ergonomia do usuário constroem autoridade imediata e multiplicam as taxas de fechamento.
         </p>
       </div>
     </div>
 
-    <!-- Pilar 4 (Esquerda) -->
-    <div class="animated-text pos-bottom-left" id="ch16">
-      <div class="pillar-box text-right">
-        <h3 class="text-sans-30">Rotas diretas <span class="text-serif-50">sem atrito</span></h3>
-        <span class="text-line dark"></span>
-        <p class="text-sans-18 lines-text-gradient-left">
-          Conexão instantânea em 1 clique para WhatsApp corporativo
-          e CRM de vendas. O decisor entra em contato na hora.
+    <div class="story-chapter pillar-pos-left" id="storyPillar4">
+      <div class="pillar-card">
+        <h3 class="pillar-title">Conexão humana e <span>mensuração</span></h3>
+        <p class="pillar-text">
+          As marcas mais lucrativas combinam emoção com métricas rigorosas de retenção, ticket médio e geração de oportunidades diárias.
         </p>
       </div>
     </div>
 
-    <!-- Capítulo 17 (Clímax de Transição) -->
-    <div class="animated-text pos-top-center text-center" id="ch17">
-      <p class="text-sans-50">
+    <!-- Capítulo 17: Clímax -->
+    <div class="story-chapter chapter-top" id="storyCh17">
+      <p class="headline-large">
         Onde visitantes<br>
-        <span class="text-serif-66">se tornam clientes fiéis.</span>
+        <span class="script-accent" style="font-size: 1.2em;">se tornam clientes fiéis.</span>
       </p>
-      <span class="text-line half" style="max-width: 360px;"></span>
+      <div class="story-line"></div>
     </div>
 
   </div>
 
   <!-- ========================================================================
-       7. FOOTER CINEMATOGRÁFICO NOOMO (ESTÁGIO FINAL)
+       6. FOOTER CINEMATOGRÁFICO CLEAN (CONTATO E AUTORIDADE)
        ======================================================================== -->
-  <footer class="cinematic-footer" id="cinematicFooter">
+  <footer class="footer-stage" id="footerStage">
     <div></div>
 
-    <div class="footer-hero-center">
-      <p>
-        Permita que a CONVÉRTICA construa sua máquina de vendas do jeito que ela deve ser.
+    <div class="footer-center">
+      <p class="footer-invitation">
+        Deixe-nos transformar a presença digital da sua empresa em uma máquina de vendas
       </p>
 
-      <div class="footer-logo-glow">
-        <svg width="84" height="84" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="foot_c_grad" x1="14" y1="58" x2="52" y2="6" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#00F2FE"/>
-              <stop offset="50%" stop-color="#4FACFE"/>
-              <stop offset="100%" stop-color="#8B5CF6"/>
-            </linearGradient>
-          </defs>
-          <path d="M50 18L32 6L14 17V47L32 58L50 47L42 42L32 48L22 42V22L32 16L42 22L50 18Z" 
-                fill="url(#foot_c_grad)"/>
-          <circle cx="32" cy="32" r="4.5" fill="#FFFFFF"/>
-          <circle cx="32" cy="32" r="2" fill="#00F2FE"/>
+      <div class="footer-logo-wrap">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M48 18L32 8L16 18V46L32 56L48 46L40 41L32 46L24 41V23L32 18L40 23L48 18Z" fill="#181522"/>
+          <circle cx="32" cy="32" r="3.5" fill="#181522"/>
         </svg>
       </div>
 
-      <a href="mailto:contato@convertica.com.br" class="footer-contact-link">
+      <a href="mailto:contato@convertica.com.br" class="footer-mail-link">
         contato@convertica.com.br
       </a>
-
-      <button type="button" class="simple-button cta-highlight" id="btnOpenModalFooter" style="margin-top: 3rem; height: 48px; padding: 0 3.2rem; font-size: 1.6rem;">
-        Agendar Diagnóstico Gratuito ➔
-      </button>
     </div>
 
-    <div class="footer-bottom-bar">
+    <div class="footer-bottom">
       <div>
         <span>© 2026 CONVÉRTICA. Todos os direitos reservados.</span>
       </div>
-      <div class="footer-social-links">
-        <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <div class="footer-links-row">
         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       8. MODAL DE DIAGNÓSTICO RÁPIDO (INTEGRAÇÃO COMERCIAL)
+       7. MODAL DE CONTATO / DIAGNÓSTICO CLEAN
        ======================================================================== -->
-  <div class="modal-overlay" id="diagnosticModal">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="btnCloseModal" aria-label="Fechar Modal">✕</button>
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Fechar">✕</button>
       
-      <h3 class="modal-title">Diagnóstico Comercial</h3>
+      <h3 class="modal-title">Diagnóstico Estratégico</h3>
       <p class="modal-desc">
-        Descubra onde sua empresa está perdendo vendas hoje. Avaliação técnica e estratégica em até 24 horas.
+        Vamos analisar o momento da sua empresa e planejar uma estrutura digital desenhada para gerar mais receita.
       </p>
 
-      <form class="modal-form" onsubmit="event.preventDefault(); alert('Solicitação recebida com sucesso! Entraremos em contato via WhatsApp.'); document.getElementById('diagnosticModal').classList.remove('open');">
+      <form class="modal-form" onsubmit="event.preventDefault(); alert('Solicitação enviada! Em instantes entraremos em contato.'); document.getElementById('contactModal').classList.remove('open');">
         <input type="text" class="modal-input" placeholder="Seu Nome Completo" required>
-        <input type="tel" class="modal-input" placeholder="WhatsApp Comercial (com DDD)" required>
-        <input type="text" class="modal-input" placeholder="Site Atual da Empresa (ou Nicho)">
-        <button type="submit" class="modal-btn">
-          Solicitar Meu Diagnóstico Gratuito ➔
+        <input type="email" class="modal-input" placeholder="Seu E-mail Corporativo" required>
+        <input type="text" class="modal-input" placeholder="Nome da Sua Empresa / Segmento">
+        <button type="submit" class="modal-submit">
+          Solicitar Diagnóstico ➔
         </button>
       </form>
     </div>
   </div>
 
   <!-- ========================================================================
-       9. TRACK VIRTUAL DE SCROLL SMOOTH (LENIS / SCROLLTRIGGER TRACK)
+       8. VIRTUAL SCROLL TRACK (LENIS)
        ======================================================================== -->
-  <div id="smooth-wrapper" style="position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; z-index: -1;">
-    <div id="smooth-content">
-      <!-- 16000px de track virtual para orquestrar os 18 capítulos da Noomo -->
-      <div style="height: 16000px; width: 100%;"></div>
-    </div>
+  <div style="position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; z-index: -1;">
+    <div style="height: 14000px; width: 100%;"></div>
   </div>
 
   <!-- ========================================================================
-       10. SCRIPTS LOCAIS (ZERO DEPENDÊNCIA EXTERNA)
+       9. SCRIPTS LOCAIS (COM GLTFLoader INCLUÍDO)
        ======================================================================== -->
   <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/DRACOLoader.js"></script>
+  <script src="js/vendor/GLTFLoader.js"></script>
   <script src="js/three-scene.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
-  <script src="js/vendor/gsap.min.js"></script>
-  <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/motion.js"></script>
 
 </body>
