@@ -8,9 +8,9 @@
 ## 🔗 Hub Central de Métodos & Skills (Apenas Leitura da Matriz)
 Consulte sempre os arquivos da Matriz de Engenharia Reversa para guiar todo o desenvolvimento:
 1. **Playbook Operacional Oficial (8 Passos):** `C:\Users\macie\Desktop\Sites e Paginas\00.ANTIGRAVITY\2_PROJETOS\SITES ANIMADOS\Engenharia Reversa\PLAYBOOK_PROMPTS_8_PASSOS.md`
-2. **Protocolo XML de Engenharia Reversa (/reverse-ds e /audit-spec):** `C:\Users\macie\Desktop\Sites e Paginas\00.ANTIGRAVITY\2_PROJETOS\SITES ANIMADOS\Engenharia Reversa\1_REGRAS_E_SKILLS\REVERSE_DS_PROTOCOL.md`
-3. **Protocolo XML Gatekeeper de Qualidade (/quality-gate):** `C:\Users\macie\Desktop\Sites e Paginas\00.ANTIGRAVITY\2_PROJETOS\SITES ANIMADOS\Engenharia Reversa\1_REGRAS_E_SKILLS\QUALITY_GATEKEEPER_PROTOCOL.md`
-4. **Skills Centrais (12 Skills):** `C:\Users\macie\Desktop\Sites e Paginas\00.ANTIGRAVITY\2_PROJETOS\SITES ANIMADOS\Engenharia Reversa\1_REGRAS_E_SKILLS\` (Incluindo motor REA para análise técnica de scripts e Find-Skills para expansão governada)
+2. **Protocolo XML de Engenharia Reversa (/reverse-ds e /audit-spec):** `C:\Users\macie\Desktop\Sites e Paginas\00.ANTIGRAVITY\2_PROJETOS\SITES ANIMADOS\Engenharia Reversa\01_TOOLKIT/skills-library (e Hub Global ~/.gemini/antigravity/skills/)\REVERSE_DS_PROTOCOL.md`
+3. **Protocolo XML Gatekeeper de Qualidade (/quality-gate):** `C:\Users\macie\Desktop\Sites e Paginas\00.ANTIGRAVITY\2_PROJETOS\SITES ANIMADOS\Engenharia Reversa\01_TOOLKIT/skills-library (e Hub Global ~/.gemini/antigravity/skills/)\QUALITY_GATEKEEPER_PROTOCOL.md`
+4. **Skills Centrais (12 Skills):** `C:\Users\macie\Desktop\Sites e Paginas\00.ANTIGRAVITY\2_PROJETOS\SITES ANIMADOS\Engenharia Reversa\01_TOOLKIT/skills-library (e Hub Global ~/.gemini/antigravity/skills/)\` (Incluindo motor REA para análise técnica de scripts e Find-Skills para expansão governada)
 
 ---
 
